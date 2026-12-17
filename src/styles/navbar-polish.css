@@ -1,0 +1,33 @@
+.nav-actions { display: flex; align-items: center; flex-shrink: 0; gap: 8px; min-height: 34px; margin-left: 10px; padding-left: 12px; border-left: 1px solid var(--line); }
+.language-button { display: inline-flex; align-items: center; justify-content: center; gap: 4px; width: 52px; height: 34px; min-height: 34px; box-sizing: border-box; padding: 0 8px; border: 1px solid var(--line); border-radius: 999px; line-height: 1; }
+.language-button span { line-height: 1; }
+.language-button svg { flex: 0 0 auto; }
+.icon-button { width: 34px; height: 34px; min-width: 34px; min-height: 34px; box-sizing: border-box; padding: 0; place-items: center; }
+.icon-button svg { display: block; }
+@media (max-width: 860px) {
+  .nav-shell { position: relative; }
+  .mobile-menu-button { display: grid; flex: 0 0 auto; }
+  .site-nav { display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0; flex-direction: column; align-items: stretch; padding: 12px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface-strong); box-shadow: var(--shadow); }
+  .site-nav.is-open { display: flex; }
+  .site-nav > button { display: flex; align-items: center; justify-content: space-between; padding: 11px 8px; text-align: left; font-size: .85rem; }
+  .site-nav > button::after { display: none; }
+  .site-nav > button.is-active::after { display: block; position: static; width: 18px; height: 2px; margin-left: auto; transform: none; background: var(--accent); }
+  .site-nav > button.is-active span { display: none; }
+  .nav-actions { justify-content: flex-end; width: 100%; box-sizing: border-box; margin: 8px 0 0; padding: 10px 0 0; border-top: 1px solid var(--line); border-left: 0; }
+}
+@media (max-width: 360px) {
+  .nav-shell { padding-right: 8px; }
+  .mobile-menu-button { width: 32px; height: 32px; }
+}
+
+/* Keep language and theme controls outside the collapsible mobile menu. */
+.nav-actions--persistent { position: relative; }
+@media (max-width: 860px) {
+  .nav-actions.nav-actions--persistent { width: auto; min-height: 34px; margin: 0 0 0 auto; padding: 0; border: 0; gap: 6px; }
+  .mobile-menu-button { margin-left: 6px; }
+}
+@media (max-width: 360px) {
+  .nav-actions.nav-actions--persistent { gap: 4px; }
+  .nav-actions--persistent .language-button { width: 46px; height: 32px; min-height: 32px; padding: 0 6px; font-size: .62rem; }
+  .nav-actions--persistent .icon-button { width: 32px; height: 32px; min-width: 32px; min-height: 32px; }
+}
